@@ -1157,8 +1157,9 @@
 		updateOrgIdIfNeeded(orgId);
 
 		try {
-			const data = await requestConversation(orgId, currentConversationId);
-			await handleConversationPayload({ orgId, conversationId: currentConversationId, data });
+			const conversationId = currentConversationId;
+			const data = await requestConversation(orgId, conversationId);
+			await handleConversationPayload({ orgId, conversationId, data });
 		} catch {
 			// ignore
 		}
@@ -1175,6 +1176,8 @@
 		if (!data) return;
 
 		const metrics = await CC.tokens.computeConversationMetrics(data);
+		// Hashing and tokenization are async; navigation may have changed the active chat.
+		if (conversationId !== currentConversationId) return;
 		ui.setConversationMetrics({ totalTokens: metrics.totalTokens, cachedUntil: metrics.cachedUntil });
 	}
 

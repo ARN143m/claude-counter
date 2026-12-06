@@ -1,0 +1,7 @@
+{
+  "name": "claude-counter",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

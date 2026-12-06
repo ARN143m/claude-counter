@@ -206,6 +206,8 @@
 		if (!data) return;
 
 		const metrics = await CC.tokens.computeConversationMetrics(data);
+		// Hashing and tokenization are async; navigation may have changed the active chat.
+		if (conversationId !== currentConversationId) return;
 		ui.setConversationMetrics({ totalTokens: metrics.totalTokens, cachedUntil: metrics.cachedUntil });
 	}
 
